@@ -1,5 +1,5 @@
 {
-  "name": "open-higgsfield",
+  "name": "open-higgsfield-canvas",
   "version": "0.1.0",
   "private": true,
   "description": "Open-source Higgsfield alternative for multi-provider AI image and video generation.",
@@ -58,7 +58,7 @@
     "framer-motion": "^13.1.1",
     "lucide-react": "^1.61.0",
     "mime-types": "^3.0.2",
-    "next": "^16.4.3",
+    "next": "16.5.0",
     "next-intl": "^4.14.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -73,10 +73,18 @@
   "overrides": {
     "zod": "$zod",
     "undici@7.30.0": "7.30.1",
-    "@vercel/queue": { "minimatch": "11.0.1" },
-    "@oclif/core": { "minimatch": "11.0.1" },
-    "@swc/cli": { "minimatch": "11.0.1" },
-    "filelist": { "minimatch": "11.0.1" },
+    "@vercel/queue": {
+      "minimatch": "11.0.1"
+    },
+    "@oclif/core": {
+      "minimatch": "11.0.1"
+    },
+    "@swc/cli": {
+      "minimatch": "11.0.1"
+    },
+    "filelist": {
+      "minimatch": "11.0.1"
+    },
     "@vercel/oidc": {
       "@vercel/cli-config": "0.3.6"
     }

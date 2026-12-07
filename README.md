@@ -1,14 +1,16 @@
 <div align="center">
   <img src="public/icon.svg" alt="Open-Higgsfield logo" width="112" />
 
-  # Open-Higgsfield
+  # Open-Higgsfield Canvas
 
   **The open-source, multi-provider alternative to Higgsfield for AI image and video generation.**
 
   Generate with Magnific, Google AI Studio, Google Vertex AI, Vercel AI Gateway, ToAPIs, and Runware models from one focused creative studio.
 
   <p>
-    <a href="https://openhiggs.techbe.me"><strong>UI Preview</strong></a>
+    <a href="https://github.com/aslammac/open-higgsfield-canvas"><strong>Fork on GitHub</strong></a>
+    |
+    <a href="https://openhiggs.techbe.me">Upstream UI Preview</a>
     |
     <a href="#why-open-higgsfield">Features</a>
     |
@@ -20,21 +22,20 @@
   </p>
 
   <p>
-    <a href="https://github.com/TechBeme/open-higgsfield/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/TechBeme/open-higgsfield/actions/workflows/ci.yml/badge.svg" /></a>
     <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-d5ff47" /></a>
     <a href="https://nextjs.org"><img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" /></a>
     <a href="https://www.typescriptlang.org"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" /></a>
-    <a href="https://github.com/TechBeme/open-higgsfield/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/TechBeme/open-higgsfield?style=social" /></a>
+    <a href="https://github.com/aslammac/open-higgsfield-canvas/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/aslammac/open-higgsfield-canvas?style=social" /></a>
   </p>
 
   **Languages:** 🇺🇸 English · [🇧🇷 Português](README.pt-BR.md) · [🇪🇸 Español](README.es.md)
 
   <p>
-    <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTechBeme%2Fopen-higgsfield"><img alt="Deploy with Vercel" src="https://vercel.com/button" /></a>
+    <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Faslammac%2Fopen-higgsfield-canvas"><img alt="Deploy with Vercel" src="https://vercel.com/button" /></a>
   </p>
 </div>
 
-The hosted site is an interface preview; generation may be disabled. To generate images and videos, run your own installation and connect your provider accounts.
+[@aslammac](https://github.com/aslammac) maintains this fork of [TechBeme/open-higgsfield](https://github.com/TechBeme/open-higgsfield), originally developed by [Rafael Vieira](https://github.com/TechBeme). The preview above is hosted by the upstream project.
 
 ![Open-Higgsfield Studio in English](docs/images/open-higgsfield-studio-en.png)
 
@@ -172,21 +173,37 @@ See [Architecture](docs/architecture.md) for the complete request lifecycle and 
 
 - Node.js 22.23.4 or newer within the Node 22 release line
 - npm 10+
-- At least one supported provider credential
 - For distributed deployments: Vercel Blob or S3 credentials for durable media/reference uploads; legacy Cloudinary is optional
+
+If you use fnm, install and select the supported Node version in your terminal.
+
+```bash
+fnm install 22.23.4
+fnm use 22.23.4
+```
 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/TechBeme/open-higgsfield.git
-cd open-higgsfield
+git clone https://github.com/aslammac/open-higgsfield-canvas.git
+cd open-higgsfield-canvas
 npm ci
 ```
 
-### 2. Configure connection encryption
+### 2. Start the local studio
 
 ```bash
-cp .env.example .env.local
+npm run dev
+```
+
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Use the language selector in the top bar to switch between English, Portuguese, and Spanish.
+
+### 3. Connect a provider
+
+You can explore the Studio without API credentials. To generate media, connect a supported provider. To save a connection through the UI, create an environment file if it does not already exist, then generate an encryption key if you have not configured one.
+
+```bash
+test -f .env.local || cp .env.example .env.local
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
@@ -198,21 +215,13 @@ PROVIDER_CONFIG_ENCRYPTION_KEY=<paste-the-generated-value>
 
 This encrypts the provider credentials saved through the interface. Keep it stable across restarts and back it up separately from the stored configuration; replacing it prevents existing connections from being decrypted. Do not commit `.env.local`.
 
-### 3. Start and connect a provider
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000). Use the language selector in the top bar to switch between English, Portuguese, and Spanish.
-
 1. Open **Providers**, select a provider, and choose **Add connection**.
 2. Enter a name and API key, or the service account details for Vertex AI. You can add multiple connections and set their priorities.
 3. Choose which image and video models to show, then return to **Studio** and enter a prompt. Without an enabled connection and model, generation stays disabled.
 
 **Discover models** is available for Google AI Studio, Vercel AI Gateway and Runware. Discovery saves candidates for review; it does not activate new models automatically. Custom models reuse a compatible adapter and require a reviewed capability contract. See [runtime configuration](docs/providers.md#runtime-provider-configuration).
 
-Development binds to `127.0.0.1`. Credential-free development must remain local; use explicit credentials and an HTTPS origin before exposing another environment.
+Development binds to `127.0.0.1`. For a shared deployment, follow the [production operator guide](docs/production.md).
 
 ### Environment credentials (optional)
 
@@ -321,16 +330,3 @@ You are responsible for provider costs, generated content, deployment security, 
 ## License
 
 Released under the [MIT License](LICENSE).
-
----
-
-<div align="center">
-
-**Developed by [Rafael Vieira](https://github.com/TechBeme)**
-
-[![GitHub](https://img.shields.io/badge/GitHub-TechBeme-181717?logo=github)](https://github.com/TechBeme)
-[![Fiverr](https://img.shields.io/badge/Fiverr-Tech__Be-1DBF73?logo=fiverr)](https://www.fiverr.com/tech_be)
-[![Upwork](https://img.shields.io/badge/Upwork-Profile-14a800?logo=upwork)](https://www.upwork.com/freelancers/~01f0abcf70bbd95376)
-[![Email](https://img.shields.io/badge/Email-contact@techbe.me-EA4335?logo=gmail)](mailto:contact@techbe.me)
-
-</div>
